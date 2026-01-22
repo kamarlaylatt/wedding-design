@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+    /* Design Colors */
+    --color-primary: #2D5A4A;
+    --color-primary-dark: #234a3c;
+    --color-overlay: rgba(26, 61, 46, 0.5);
+
+    /* Text Colors */
+    --color-text-white: #FFFFFF;
+    --color-text-off-white: rgba(255, 255, 255, 0.9);
+    --color-text-muted: rgba(255, 255, 255, 0.7);
+    --color-text-subtle: rgba(255, 255, 255, 0.5);
+
+    /* Spacing & Animation */
+    --transition-smooth: all 0.3s ease-out;
+}
+
+@layer base {
+    html, body {
+        height: 100%;
+    }
+
+    /* Font Family Utilities - Elegant Wedding Fonts */
+    .font-sans {
+        font-family: "Montserrat", sans-serif;
+    }
+
+    .font-serif {
+        font-family: "Cormorant Garamond", serif;
+    }
+}
+
+@layer components {
+    /* Navigation Link with underline effect */
+    .nav-link {
+        @apply font-sans text-white/90 text-[15px] font-medium tracking-wide hover:text-white transition-colors relative;
+    }
+
+    .nav-link::after {
+        content: '';
+        @apply absolute -bottom-1 left-0 w-0 h-px bg-white/60 group-hover:w-full transition-all duration-300;
+    }
+
+    /* Glassmorphism Button */
+    .btn-glass {
+        @apply flex items-center justify-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-10 py-[18px] hover:bg-white/15 hover:border-white/30 active:scale-[0.98] transition-all duration-300;
+    }
+
+    /* Glassmorphism Card */
+    .card-glass {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+}
